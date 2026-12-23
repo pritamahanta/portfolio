@@ -38,3 +38,6 @@ export const projects = [
     links: [{ label: 'Live terminal', href: 'https://pash-hp1u.onrender.com/' }],
   },
 ] as const
+
+export type Project = (typeof projects)[number]
+export type ProjectId = Project['id']

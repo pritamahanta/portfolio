@@ -1,9 +1,8 @@
 import { projects } from '../data/projects'
+import type { Project } from '../data/projects'
 import './ProjectGallery.css'
 
-type Project = (typeof projects)[number]
-
-function ProjectVisual({ id }: { id: Project['id'] }) {
+export function ProjectVisual({ id }: { id: Project['id'] }) {
   if (id === 'cfpm') {
     return (
       <figure className="project-visual cfpm-visual">
@@ -66,7 +65,7 @@ function ProjectCard({ project }: { project: Project }) {
       <ProjectVisual id={project.id} />
       <div className="project-card-info">
         <p className="eyebrow">{project.category}</p>
-        <h3>{project.name}</h3>
+        <h3><a className="project-title-link" href={`#/projects/${project.id}`}>{project.name}</a></h3>
         <p className="project-description">{project.description}</p>
         {'metrics' in project && (
           <div className="project-metrics-block">
@@ -83,6 +82,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.technologies.map(technology => <li key={technology}>{technology}</li>)}
         </ul>
         <div className="project-links" aria-label={`${project.name} links`}>
+          <a className="project-link case-link" href={`#/projects/${project.id}`} aria-label={`Read ${project.name} case study`}>Case study <span aria-hidden="true">→</span></a>
           {project.links.map(link => (
             <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="project-link">
               {link.label} <span aria-hidden="true">↗</span>
