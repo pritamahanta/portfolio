@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { assetPath } from '../routes'
 
 const Sculpture = lazy(() => import('./Sculpture'))
 
@@ -80,7 +81,7 @@ export default function HeroVisual() {
   return (
     <div className="hero-visual">
       <div ref={stage} className="sculpture-stage" aria-hidden="true">
-        <img className="sculpture-fallback" src="/sculpture.webp" width={652} height={620} alt="" fetchPriority="high" decoding="async" />
+        <img className="sculpture-fallback" src={assetPath("sculpture.webp")} width={652} height={620} alt="" fetchPriority="high" decoding="async" />
         {showCanvas && (
           <VisualBoundary onFailure={onFailure}>
             <Suspense fallback={null}>

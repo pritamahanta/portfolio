@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
 import HeroVisual from './components/HeroVisual'
 import ProjectGallery from './components/ProjectGallery'
 import Background from './components/Background'
 import CaseStudyPage, { MissingProject } from './components/CaseStudyPage'
 import { projects } from './data/projects'
+import { assetPath, homePath } from './routes'
+import type { Route } from './routes'
 import { useSectionReveal } from './hooks/useSectionReveal'
 
 function HomePage() {
@@ -18,7 +19,7 @@ function HomePage() {
           <p className="intro">I build developer tools, backend systems, and intelligent software.</p>
           <div className="hero-actions">
             <a className="primary-link" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-            <a className="plain-link resume-link" href="/resume/Pritam_Mahanta_Resume.pdf" download="Pritam_Mahanta_Resume.pdf" aria-label="Download resume (PDF)">Resume <span aria-hidden="true">↓</span></a>
+            <a className="plain-link resume-link" href={assetPath('resume/Pritam_Mahanta_Resume.pdf')} download="Pritam_Mahanta_Resume.pdf" aria-label="Download resume (PDF)">Resume <span aria-hidden="true">↓</span></a>
             <a className="plain-link" href="https://github.com/pritamahanta" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -43,62 +44,22 @@ function HomePage() {
   )
 }
 
-export default function App({ initialHash = '' }: { initialHash?: string }) {
-  const [hash, setHash] = useState(initialHash)
-  const previousCase = useRef(hash.startsWith('#/projects/'))
-  const isCase = hash.startsWith('#/projects/')
-  const project = isCase ? projects.find(item => hash === `#/projects/${item.id}`) : undefined
-
-  useEffect(() => {
-    const update = () => setHash(window.location.hash)
-    window.addEventListener('hashchange', update)
-    return () => window.removeEventListener('hashchange', update)
-  }, [])
-
-  useEffect(() => {
-    document.title = isCase
-      ? `${project?.name ?? 'Project not found'} — Pritam Mahanta`
-      : 'Pritam Mahanta — Software Engineer'
-
-    const description = isCase
-      ? project?.description ?? 'Browse selected software engineering projects by Pritam Mahanta.'
-      : 'Pritam Mahanta — software engineer working across backend systems, applied AI, and developer tools.'
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-
-    const justLeftCase = previousCase.current && !isCase
-    previousCase.current = isCase
-    if (isCase || justLeftCase) {
-      const main = document.getElementById('main')
-      main?.focus({ preventScroll: true })
-      if (isCase) window.scrollTo({ top: 0, behavior: 'instant' })
-      else {
-        // Native hash navigation runs before the homepage mounts when leaving a case study.
-        const target = document.getElementById(hash.slice(1))
-        if (target) target.scrollIntoView({ behavior: 'instant' })
-        else window.scrollTo({ top: 0, behavior: 'instant' })
-      }
-    }
-  }, [hash, isCase, project])
+export default function App({ route = 'home' }: { route?: Route }) {
+  const project = projects.find(item => item.id === route)
 
   return (
     <>
-      <a className="skip-link" href="#main" onClick={event => {
-        // In case studies #main would otherwise route back to the homepage.
-        if (isCase) {
-          event.preventDefault()
-          document.getElementById('main')?.focus()
-        }
-      }}>Skip to content</a>
+      <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header wrap">
-        <a href="#main" className="wordmark" aria-label="pm. — Pritam Mahanta home">pm<span>.</span></a>
+        <a href={homePath()} className="wordmark" aria-label="pm. — Pritam Mahanta home">pm<span>.</span></a>
         <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          <a href={homePath("#work")}>Work</a>
+          <a href={homePath("#experience")}>Experience</a>
+          <a href={homePath("#about")}>About</a>
+          <a href={homePath("#contact")}>Contact</a>
         </nav>
       </header>
-      {isCase ? (project ? <CaseStudyPage key={project.id} project={project} /> : <MissingProject />) : <HomePage />}
+      {project ? <CaseStudyPage project={project} /> : route === 'home' ? <HomePage /> : <MissingProject />}
       <footer className="footer-note wrap">© 2026 Pritam Mahanta</footer>
     </>
   )

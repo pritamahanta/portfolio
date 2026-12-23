@@ -1,4 +1,5 @@
 import { projects } from '../data/projects'
+import { homePath, projectPath } from '../routes'
 import type { Project } from '../data/projects'
 import { caseStudies } from '../data/caseStudies'
 import { ProjectVisual } from './ProjectGallery'
@@ -10,7 +11,7 @@ export default function CaseStudyPage({ project }: { project: Project }) {
 
   return (
     <main id="main" className="wrap case-study" tabIndex={-1}>
-      <a className="case-back" href="#work"><span aria-hidden="true">←</span> Selected work</a>
+      <a className="case-back" href={homePath("#work")}><span aria-hidden="true">←</span> Selected work</a>
       <header className="case-hero">
         <div className="case-intro">
           <p className="eyebrow">{project.category} · {study.period}</p>
@@ -84,8 +85,8 @@ export default function CaseStudyPage({ project }: { project: Project }) {
       </section>
 
       <footer className="case-next">
-        <a className="case-back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-        <a className="case-next-link" href={`#/projects/${next.id}`}>
+        <a className="case-back" href={homePath("#work")}><span aria-hidden="true">←</span> All projects</a>
+        <a className="case-next-link" href={projectPath(next.id)}>
           <span className="eyebrow">Next project</span>
           <span>{next.name} <span aria-hidden="true">→</span></span>
         </a>
@@ -97,9 +98,9 @@ export default function CaseStudyPage({ project }: { project: Project }) {
 export function MissingProject() {
   return (
     <main id="main" className="wrap case-study missing-project" tabIndex={-1}>
-      <p className="eyebrow">Project not found</p>
+      <p className="eyebrow">Page not found</p>
       <h1 className="case-title">Back to work<span>.</span></h1>
-      <a className="primary-link" href="#work">Browse projects <span aria-hidden="true">→</span></a>
+      <a className="primary-link" href={homePath("#work")}>Browse projects <span aria-hidden="true">→</span></a>
     </main>
   )
 }

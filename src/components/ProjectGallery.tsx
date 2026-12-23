@@ -1,4 +1,5 @@
 import { projects } from '../data/projects'
+import { assetPath, projectPath } from '../routes'
 import type { Project } from '../data/projects'
 import './ProjectGallery.css'
 
@@ -7,7 +8,7 @@ export function ProjectVisual({ id, eager = false }: { id: Project['id']; eager?
     return (
       <figure className="project-visual cfpm-visual">
         <img
-          src="/projects/cfpm-timings.webp"
+          src={assetPath("projects/cfpm-timings.webp")}
           width={1280}
           height={800}
           loading={eager ? "eager" : "lazy"}
@@ -66,7 +67,7 @@ function ProjectCard({ project }: { project: Project }) {
       <ProjectVisual id={project.id} />
       <div className="project-card-info">
         <p className="eyebrow">{project.category}</p>
-        <h3><a className="project-title-link" href={`#/projects/${project.id}`}>{project.name}</a></h3>
+        <h3><a className="project-title-link" href={projectPath(project.id)}>{project.name}</a></h3>
         <p className="project-description">{project.description}</p>
         {'metrics' in project && (
           <div className="project-metrics-block">
@@ -83,7 +84,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.technologies.map(technology => <li key={technology}>{technology}</li>)}
         </ul>
         <div className="project-links" aria-label={`${project.name} links`}>
-          <a className="project-link case-link" href={`#/projects/${project.id}`} aria-label={`Read ${project.name} case study`}>Case study <span aria-hidden="true">→</span></a>
+          <a className="project-link case-link" href={projectPath(project.id)} aria-label={`Read ${project.name} case study`}>Case study <span aria-hidden="true">→</span></a>
           {project.links.map(link => (
             <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="project-link">
               {link.label} <span aria-hidden="true">↗</span>
