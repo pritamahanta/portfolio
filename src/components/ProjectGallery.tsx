@@ -2,15 +2,16 @@ import { projects } from '../data/projects'
 import type { Project } from '../data/projects'
 import './ProjectGallery.css'
 
-export function ProjectVisual({ id }: { id: Project['id'] }) {
+export function ProjectVisual({ id, eager = false }: { id: Project['id']; eager?: boolean }) {
   if (id === 'cfpm') {
     return (
       <figure className="project-visual cfpm-visual">
         <img
-          src="/projects/cfpm-timings.png"
+          src="/projects/cfpm-timings.webp"
           width={1280}
           height={800}
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
           decoding="async"
           alt="CF Performance Mirror's published Timings preview, showing solve times, attempts and failure rates on a Codeforces profile."
         />

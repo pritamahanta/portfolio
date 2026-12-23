@@ -28,23 +28,23 @@ function HomePage() {
       <ProjectGallery />
       <Background />
 
-      <footer id="contact" className="section contact-section" data-reveal>
+      <section id="contact" className="section contact-section" aria-labelledby="contact-heading" data-reveal>
         <div>
           <p className="eyebrow">Get in touch</p>
-          <h2>Let's connect<span>.</span></h2>
+          <h2 id="contact-heading">Let's connect<span>.</span></h2>
         </div>
         <div className="contact-links">
           <a href="mailto:pritamahanta@gmail.com">Email <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/pritamahanta" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <a href="https://www.linkedin.com/in/pritamahanta/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
-      </footer>
+      </section>
     </main>
   )
 }
 
-export default function App() {
-  const [hash, setHash] = useState(() => window.location.hash)
+export default function App({ initialHash = '' }: { initialHash?: string }) {
+  const [hash, setHash] = useState(initialHash)
   const previousCase = useRef(hash.startsWith('#/projects/'))
   const isCase = hash.startsWith('#/projects/')
   const project = isCase ? projects.find(item => hash === `#/projects/${item.id}`) : undefined
@@ -59,6 +59,11 @@ export default function App() {
     document.title = isCase
       ? `${project?.name ?? 'Project not found'} — Pritam Mahanta`
       : 'Pritam Mahanta — Software Engineer'
+
+    const description = isCase
+      ? project?.description ?? 'Browse selected software engineering projects by Pritam Mahanta.'
+      : 'Pritam Mahanta — software engineer working across backend systems, applied AI, and developer tools.'
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
 
     const justLeftCase = previousCase.current && !isCase
     previousCase.current = isCase
@@ -85,7 +90,7 @@ export default function App() {
         }
       }}>Skip to content</a>
       <header className="site-header wrap">
-        <a href="#main" className="wordmark" aria-label="Pritam Mahanta home">pm<span>.</span></a>
+        <a href="#main" className="wordmark" aria-label="pm. — Pritam Mahanta home">pm<span>.</span></a>
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
@@ -94,7 +99,7 @@ export default function App() {
         </nav>
       </header>
       {isCase ? (project ? <CaseStudyPage key={project.id} project={project} /> : <MissingProject />) : <HomePage />}
-      <div className="footer-note wrap">© {new Date().getFullYear()} Pritam Mahanta</div>
+      <footer className="footer-note wrap">© 2026 Pritam Mahanta</footer>
     </>
   )
 }

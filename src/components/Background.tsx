@@ -61,7 +61,7 @@ export default function Background() {
           <ul className="profile-links">
             {programmingProfiles.map(profile => (
               <li key={profile.name}>
-                <a href={profile.href} target="_blank" rel="noreferrer" aria-label={`${profile.name} — ${profile.rank} (opens in a new tab)`}>
+                <a href={profile.href} target="_blank" rel="noreferrer">
                   <span className="profile-name">{profile.name}</span>
                   <span className="profile-rank">{profile.rank}</span>
                   <span className="profile-arrow" aria-hidden="true">↗</span>

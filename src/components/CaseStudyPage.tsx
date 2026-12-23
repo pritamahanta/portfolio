@@ -23,7 +23,7 @@ export default function CaseStudyPage({ project }: { project: Project }) {
             <a className="plain-link" href={project.href} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <ProjectVisual id={project.id} />
+        <ProjectVisual id={project.id} eager />
       </header>
 
       <section className="case-section" aria-labelledby="overview-heading">

@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 const Sculpture = lazy(() => import('./Sculpture'))
@@ -19,32 +19,22 @@ class VisualBoundary extends Component<{ children: ReactNode; onFailure: () => v
   }
 }
 
-function canRenderWebGL() {
-  try {
-    const canvas = document.createElement('canvas')
-    const context = canvas.getContext('webgl2')
-    if (!context) return false
-    context.getExtension('WEBGL_lose_context')?.loseContext()
-    return true
-  } catch {
-    return false
-  }
-}
-
 export default function HeroVisual() {
   const stage = useRef<HTMLDivElement>(null)
   const [enabled, setEnabled] = useState(false)
+  const [started, setStarted] = useState(false)
   const [failed, setFailed] = useState(false)
   const [ready, setReady] = useState(false)
   const [paused, setPaused] = useState(false)
   const [inView, setInView] = useState(false)
-  const [pageVisible, setPageVisible] = useState(() => !document.hidden)
+  const [pageVisible, setPageVisible] = useState(true)
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const update = () => {
       setReady(false)
-      setEnabled(!preference.matches && canRenderWebGL())
+      const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+      setEnabled(!preference.matches && !connection?.saveData)
     }
     update()
     preference.addEventListener('change', update)
@@ -70,18 +60,32 @@ export default function HeroVisual() {
     return () => observer.disconnect()
   }, [])
 
-  const showCanvas = enabled && !failed
+  // Do not even request the 3D chunk until the hero is visible and the browser is idle.
+  useEffect(() => {
+    if (!enabled || started || failed || !inView || !pageVisible) return
+    const start = () => setStarted(true)
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(start, { timeout: 1500 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = globalThis.setTimeout(start, 200)
+    return () => globalThis.clearTimeout(id)
+  }, [enabled, started, failed, inView, pageVisible])
+
+  const onReady = useCallback(() => setReady(true), [])
+  const onFailure = useCallback(() => setFailed(true), [])
+  const showCanvas = enabled && started && !failed
   const active = showCanvas && !paused && inView && pageVisible
 
   return (
     <div className="hero-visual">
       <div ref={stage} className="sculpture-stage" aria-hidden="true">
-        <div className="sculpture-fallback" />
+        <img className="sculpture-fallback" src="/sculpture.webp" width={652} height={620} alt="" fetchPriority="high" decoding="async" />
         {showCanvas && (
-          <VisualBoundary onFailure={() => setFailed(true)}>
+          <VisualBoundary onFailure={onFailure}>
             <Suspense fallback={null}>
               <div className="sculpture-canvas" data-ready={ready}>
-                <Sculpture active={active} onReady={() => setReady(true)} onFailure={() => setFailed(true)} />
+                <Sculpture active={active} onReady={onReady} onFailure={onFailure} />
               </div>
             </Suspense>
           </VisualBoundary>
