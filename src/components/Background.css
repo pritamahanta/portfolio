@@ -1,0 +1,77 @@
+/* Editorial resume sections: shared typography, generous spacing, and thin rules. */
+.experience-entry { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.45fr); gap: clamp(28px, 5vw, 78px); padding-top: 29px; border-top: 1px solid var(--line); }
+.experience-identity h3 { margin: 14px 0 8px; font-size: clamp(31px, 3.8vw, 53px); letter-spacing: -.05em; font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }
+.experience-location { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.experience-body { min-width: 0; }
+.experience-body h4 { margin: 0 0 12px; font-size: clamp(21px, 2.3vw, 31px); letter-spacing: -.035em; font-weight: 600; line-height: 1.2; }
+.experience-body > p { max-width: 690px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.experience-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 23px 0; padding: 20px 0; border-block: 1px solid var(--line); }
+.experience-metrics div { display: flex; flex-direction: column; gap: 7px; }
+.experience-metrics dd { order: -1; margin: 0; font-size: clamp(29px, 3.5vw, 48px); font-weight: 570; line-height: 1; letter-spacing: -.06em; }
+.experience-metrics dt { font-size: 12px; line-height: 1.4; color: var(--muted); max-width: 150px; }
+.achievement-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 26px; align-items: stretch; }
+.achievement-featured { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; background: #dfe2d9; border: 1px solid #cdd2c6; border-radius: 3px; padding: clamp(24px, 3.5vw, 44px); }
+.achievement-featured .eyebrow { color: #485341; }
+.achievement-large-rank { color: #46563e; font-size: clamp(84px, 11vw, 154px); font-weight: 540; letter-spacing: -.085em; line-height: .9; font-variant-numeric: tabular-nums; }
+.achievement-featured h3 { font-size: clamp(22px, 2.5vw, 34px); font-weight: 600; letter-spacing: -.04em; line-height: 1.15; margin-bottom: 10px; }
+.achievement-featured .achievement-description { font-size: 15px; line-height: 1.55; color: #485341; max-width: 390px; }
+.achievement-list { display: flex; flex-direction: column; min-width: 0; border-top: 1px solid var(--line); }
+.achievement-entry { display: grid; grid-template-columns: minmax(108px, .54fr) minmax(0, 1fr); align-items: center; gap: 20px; flex: 1; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.achievement-rank { font-size: clamp(32px, 3.8vw, 57px); font-weight: 570; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+.achievement-entry h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.025em; font-weight: 600; margin-bottom: 5px; }
+.achievement-entry div p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.profile-section { margin-top: 34px; }
+.profile-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 15px; }
+.profile-heading h3 { font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
+.profile-heading p { font-size: 11px; color: var(--muted); }
+.profile-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; border-block: 1px solid var(--line); }
+.profile-links li + li { border-left: 1px solid var(--line); }
+.profile-links a { position: relative; min-height: 91px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 16px 36px 16px 18px; transition: background .2s ease; }
+.profile-links li:first-child a { padding-left: 0; }
+.profile-links a:hover { background: #e9eae4; }
+.profile-name { color: var(--muted); font-size: 12px; }
+.profile-rank { font-size: 23px; font-weight: 570; letter-spacing: -.035em; }
+.profile-arrow { position: absolute; right: 15px; top: 18px; color: var(--muted); font-size: 15px; }
+.about-section { display: grid; grid-template-columns: minmax(0,.73fr) minmax(0,1.47fr); gap: 36px; }
+.about-body { min-width: 0; }
+.about-lead { max-width: 760px; font-size: clamp(23px, 2.8vw, 39px); font-weight: 480; line-height: 1.36; letter-spacing: -.04em; margin: 0 0 28px; }
+.about-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.about-fact { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+.about-fact h3 { font-size: 19px; letter-spacing: -.025em; line-height: 1.25; font-weight: 600; }
+.about-fact p:not(.eyebrow) { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.about-fact .about-emphasis { font-weight: 600; color: var(--ink); }
+.about-interests { grid-column: 1 / -1; }
+.about-interests p:not(.eyebrow) { max-width: 600px; }
+@media (max-width: 900px) {
+  .experience-entry { grid-template-columns: 1fr; }
+  .achievement-layout { gap: 20px; }
+  .achievement-entry { grid-template-columns: minmax(85px,.6fr) minmax(0,1fr); gap: 12px; }
+  .about-section { grid-template-columns: minmax(0,.55fr) minmax(0,1.45fr); gap: 25px; }
+}
+@media (max-width: 700px) {
+  .achievement-layout, .about-section { grid-template-columns: 1fr; }
+  .achievement-featured { min-height: 280px; }
+  .achievement-entry { grid-template-columns: minmax(85px,.5fr) minmax(0,1fr); }
+}
+@media (max-width: 620px) {
+  .experience-entry { padding-top: 22px; gap: 24px; }
+  .experience-metrics { gap: 8px; padding: 15px 0; }
+  .experience-metrics dd { font-size: 31px; }
+  .experience-metrics dt { font-size: 11px; }
+  .achievement-featured { gap: 22px; min-height: 260px; }
+  .achievement-entry { padding: 18px 0; }
+  .achievement-entry h3 { font-size: 17px; }
+  .achievement-entry div p { font-size: 13px; }
+  .profile-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .profile-links { grid-template-columns: 1fr; }
+  .profile-links li + li { border-left: none; border-top: 1px solid var(--line); }
+  .profile-links a, .profile-links li:first-child a { min-height: 73px; padding: 12px 34px 12px 0; }
+  .profile-rank { font-size: 21px; }
+  .profile-arrow { right: 4px; top: 16px; }
+  .about-facts { grid-template-columns: 1fr; }
+  .about-lead { margin-bottom: 25px; font-size: 25px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-arrow { transition: transform .2s ease; }
+  .profile-links a:hover .profile-arrow { transform: translate(2px,-2px); }
+}

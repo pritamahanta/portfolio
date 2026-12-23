@@ -1,5 +1,6 @@
 import HeroVisual from './components/HeroVisual'
 import ProjectGallery from './components/ProjectGallery'
+import Background from './components/Background'
 import { useSectionReveal } from './hooks/useSectionReveal'
 
 export default function App() {
@@ -12,8 +13,9 @@ export default function App() {
         <a href="#main" className="wordmark" aria-label="Pritam Mahanta home">pm<span>.</span></a>
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
           <a href="#about">About</a>
-          <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
+          <a href="#contact">Contact</a>
         </nav>
       </header>
       <main id="main" className="wrap" ref={main}>
@@ -32,13 +34,7 @@ export default function App() {
 
         <ProjectGallery />
 
-        <section id="about" className="section about-section" aria-labelledby="about-heading" data-reveal>
-          <h2 id="about-heading">About<span>.</span></h2>
-          <div className="about-copy">
-            <p>I’m an Information Technology student at Jalpaiguri Government Engineering College, graduating in 2027. My interests span software engineering, applied AI, and systems programming.</p>
-            <p>Previously an MTS intern at GeeksforGeeks. Outside engineering, I enjoy competitive programming, fashion, music and coffee.</p>
-          </div>
-        </section>
+        <Background />
 
         <footer id="contact" className="section contact-section" data-reveal>
           <div>
@@ -48,7 +44,7 @@ export default function App() {
           <div className="contact-links">
             <a href="mailto:pritamahanta@gmail.com">Email <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/pritamahanta" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="https://codeforces.com/profile/perxeuss" target="_blank" rel="noreferrer">Codeforces <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/pritamahanta/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </footer>
       </main>
