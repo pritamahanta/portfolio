@@ -1,14 +1,6 @@
 import HeroVisual from './components/HeroVisual'
-import { projects } from './data/projects'
+import ProjectGallery from './components/ProjectGallery'
 import { useSectionReveal } from './hooks/useSectionReveal'
-
-function ProjectLink({ href }: { href: string }) {
-  return (
-    <a className="project-link" href={href} target="_blank" rel="noreferrer">
-      Source code <span aria-hidden="true">↗</span>
-    </a>
-  )
-}
 
 export default function App() {
   const main = useSectionReveal()
@@ -38,28 +30,7 @@ export default function App() {
           <HeroVisual />
         </section>
 
-        <section id="work" className="work-section section" aria-labelledby="work-heading">
-          <div className="section-heading">
-            <h2 id="work-heading">Selected work<span>.</span></h2>
-            <p>2025 — 2026</p>
-          </div>
-          <div className="project-list">
-            {projects.map(project => (
-              <article className="project" key={project.name} data-reveal>
-                <p className="eyebrow">{project.category}</p>
-                <div className="project-body">
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <p className="project-detail">{project.detail}</p>
-                </div>
-                <div className="project-meta">
-                  <p>{project.technologies}</p>
-                  <ProjectLink href={project.href} />
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <ProjectGallery />
 
         <section id="about" className="section about-section" aria-labelledby="about-heading" data-reveal>
           <h2 id="about-heading">About<span>.</span></h2>
@@ -77,7 +48,7 @@ export default function App() {
           <div className="contact-links">
             <a href="mailto:pritamahanta@gmail.com">Email <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/pritamahanta" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="https://codeforces.com/profile/perseus999" target="_blank" rel="noreferrer">Codeforces <span aria-hidden="true">↗</span></a>
+            <a href="https://codeforces.com/profile/perxeuss" target="_blank" rel="noreferrer">Codeforces <span aria-hidden="true">↗</span></a>
           </div>
         </footer>
       </main>
