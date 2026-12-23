@@ -1,5 +1,6 @@
 import HeroVisual from './components/HeroVisual'
 import { projects } from './data/projects'
+import { useSectionReveal } from './hooks/useSectionReveal'
 
 function ProjectLink({ href }: { href: string }) {
   return (
@@ -10,6 +11,8 @@ function ProjectLink({ href }: { href: string }) {
 }
 
 export default function App() {
+  const main = useSectionReveal()
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -21,7 +24,7 @@ export default function App() {
           <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
-      <main id="main" className="wrap">
+      <main id="main" className="wrap" ref={main}>
         <section className="hero" aria-labelledby="hero-heading">
           <div className="hero-copy">
             <p className="eyebrow">Software engineer · India</p>
@@ -42,7 +45,7 @@ export default function App() {
           </div>
           <div className="project-list">
             {projects.map(project => (
-              <article className="project" key={project.name}>
+              <article className="project" key={project.name} data-reveal>
                 <p className="eyebrow">{project.category}</p>
                 <div className="project-body">
                   <h3>{project.name}</h3>
@@ -58,7 +61,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="about" className="section about-section" aria-labelledby="about-heading">
+        <section id="about" className="section about-section" aria-labelledby="about-heading" data-reveal>
           <h2 id="about-heading">About<span>.</span></h2>
           <div className="about-copy">
             <p>I’m an Information Technology student at Jalpaiguri Government Engineering College, graduating in 2027. My interests span software engineering, applied AI, and systems programming.</p>
@@ -66,7 +69,7 @@ export default function App() {
           </div>
         </section>
 
-        <footer id="contact" className="section contact-section">
+        <footer id="contact" className="section contact-section" data-reveal>
           <div>
             <p className="eyebrow">Get in touch</p>
             <h2>Let's connect<span>.</span></h2>
